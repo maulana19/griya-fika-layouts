@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Main Pages -->
+  <url>
+    <loc>https://griyafika.com/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/banner.webp</image:loc>
+      <image:title>Griya Fika — Handcrafted Grade-A Jepara Teak Wood Furniture</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/company/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/products/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/journals/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/gallery/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/contact/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Product Pages -->
+  <url>
+    <loc>https://griyafika.com/produk/messina-bench/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/Untitled-design-38.webp</image:loc>
+      <image:title>Messina Bench — Solid Indonesian Teak Outdoor Bench</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/produk/picadilly-bench-001/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/Untitled-design-33.webp</image:loc>
+      <image:title>Picadilly Bench 001 — Handcrafted Jepara Teak Garden Bench</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/produk/recta-ext-table/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/Untitled-design-28.webp</image:loc>
+      <image:title>Recta Ext Table — Extendable Solid Teak Dining Table</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/produk/recta-table/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/Untitled-design-20.webp</image:loc>
+      <image:title>Recta Table — Minimalist Jepara Solid Teak Dining Table</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/produk/dining-table-solid-teak/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/Untitled-design-18.webp</image:loc>
+      <image:title>Dining Table Solid Teak — Heavy Timber Heirloom Table</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/produk/garden-chair/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/Untitled-design-14.webp</image:loc>
+      <image:title>Garden Chair — Weather-Resistant Grade-A Teak Armchair</image:title>
+    </image:image>
+  </url>
+
+  <!-- Journal Articles -->
+  <url>
+    <loc>https://griyafika.com/journals/from-griya-fika-to-you/</loc>
+    <lastmod>2026-09-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/Wood-Furniture-Image-scaled-e1756189062958.webp</image:loc>
+      <image:title>From Griya Fika to YOU</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/journals/how-to-care-for-teak-wood-a-complete-guide/</loc>
+    <lastmod>2025-08-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/pexels-heyho-6908354-scaled-e1756189104513.webp</image:loc>
+      <image:title>How to Care for Teak Wood: A Complete Guide</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/journals/the-timeless-beauty-of-teak-wood/</loc>
+    <lastmod>2025-07-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/pexels-ono-kosuki-5974389-scaled-e1756189334484.webp</image:loc>
+      <image:title>The Timeless Beauty of Teak Wood</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/journals/why-teak-wood-furniture-is-a-smart-investment/</loc>
+    <lastmod>2025-07-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/pexels-ono-kosuki-5974038-scaled-e1756189423184.webp</image:loc>
+      <image:title>Why Teak Wood Furniture is a Smart Investment</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/journals/from-forest-to-furniture/</loc>
+    <lastmod>2025-07-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/pexels-cup-of-couple-8473915-scaled-e1756189531490.webp</image:loc>
+      <image:title>From Forest to Furniture: The Journey of Teak Wood</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://griyafika.com/journals/designing-calm-natural-warmth/</loc>
+    <lastmod>2025-07-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://griyafika.com/images/img.webp</image:loc>
+      <image:title>Designing Calm: Bringing Natural Warmth into Your Space</image:title>
+    </image:image>
+  </url>
+
+</urlset>

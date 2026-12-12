@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Share2, ShieldCheck, Check, Sparkles, ArrowRight, Tag, Ruler, Truck, Award } from 'lucide-react';
-import { products, companyInfo } from '../data/siteData';
+import { companyInfo } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 import ScrollReveal from './ScrollReveal';
 
 // WhatsApp SVG Icon
@@ -17,17 +18,29 @@ function WhatsAppIcon({ className = "w-4 h-4" }) {
 }
 
 export default function ProductDetailPage({ productId, onBack, onSelectProduct, lang }) {
+  const { products } = useSiteData();
   const [activeTab, setActiveTab] = useState('specs');
 
   // Find product by id, fallback to first
   const product = products.find(p => p.id === productId) || products[0];
 
   // Related products (exclude current)
-  const relatedProducts = products.filter(p => p.id !== product.id).slice(0, 3);
+  const relatedProducts = product ? products.filter(p => p.id !== product.id).slice(0, 3) : [];
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [product.id]);
+  }, [product?.id]);
+
+  if (!product) {
+    return (
+      <div className="bg-[#fcfbf9] min-h-screen py-24 text-center px-4">
+        <p className="text-gray-500 mb-4">{lang === 'en' ? 'No product found.' : 'Produk tidak ditemukan.'}</p>
+        <button onClick={onBack} className="px-6 py-2.5 rounded-full bg-[#131217] text-white text-xs font-bold uppercase tracking-wider">
+          {lang === 'en' ? 'Back to Products' : 'Kembali ke Produk'}
+        </button>
+      </div>
+    );
+  }
 
   const getWhatsAppMessage = () => {
     return encodeURIComponent(
@@ -190,12 +203,18 @@ export default function ProductDetailPage({ productId, onBack, onSelectProduct, 
 
                   {activeTab === 'specs' ? (
                     <div className="space-y-2.5 text-xs">
-                      {Object.entries(product.specifications).map(([key, val]) => (
-                        <div key={key} className="flex justify-between py-2 border-b border-gray-50">
-                          <span className="text-gray-400 capitalize">{key.replace(/([A-Z])/g, ' $1')}</span>
-                          <span className="font-semibold text-gray-800 text-right max-w-[65%]">{val}</span>
-                        </div>
-                      ))}
+                      {Object.entries(product.specifications || {}).length > 0 ? (
+                        Object.entries(product.specifications).map(([key, val]) => (
+                          <div key={key} className="flex justify-between py-2 border-b border-gray-50">
+                            <span className="text-gray-400 capitalize">{key.replace(/([A-Z])/g, ' $1')}</span>
+                            <span className="font-semibold text-gray-800 text-right max-w-[65%]">{val}</span>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="text-gray-400 py-2">
+                          {lang === 'en' ? 'Contact our team for detailed specifications.' : 'Hubungi tim kami untuk spesifikasi detail.'}
+                        </p>
+                      )}
                     </div>
                   ) : (
                     <div className="text-xs sm:text-sm text-gray-600 space-y-3 leading-relaxed">

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Eye, X, ArrowRight, SlidersHorizontal } from 'lucide-react';
-import { products, companyInfo } from '../data/siteData';
+import { companyInfo } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 import ScrollReveal from './ScrollReveal';
 
 // WhatsApp SVG Icon
@@ -17,10 +18,25 @@ function WhatsAppIcon({ className = "w-3.5 h-3.5" }) {
 }
 
 export default function ProductsSection({ selectedFilter, onSelectFilter, lang, isStandalonePage = false, onSelectProduct }) {
+  const { products } = useSiteData();
   const [activeCategory, setActiveCategory] = useState(selectedFilter || 'ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = ['ALL', 'Bench', 'Table', 'Chair'];
+  useEffect(() => {
+    if (selectedFilter) {
+      setActiveCategory(selectedFilter);
+    }
+  }, [selectedFilter]);
+
+  const categories = useMemo(() => {
+    const unique = [];
+    products.forEach((p) => {
+      if (p.category && !unique.some((c) => c.toLowerCase() === p.category.toLowerCase())) {
+        unique.push(p.category);
+      }
+    });
+    return ['ALL', ...unique];
+  }, [products]);
 
   // Filter products based on category and search
   const filteredProducts = products.filter((p) => {

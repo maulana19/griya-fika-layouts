@@ -235,6 +235,11 @@ export default function Footer({ setActivePage, lang }) {
                   {lang === 'en' ? 'Workshop Visit' : 'Kunjungan Bengkel'}
                 </a>
               </li>
+              <li>
+                <button onClick={() => handleNav('admin')} className="hover:text-fika-accent transition-colors">
+                  {lang === 'en' ? 'Admin Panel' : 'Halaman Admin'}
+                </button>
+              </li>
             </ul>
           </div>
 

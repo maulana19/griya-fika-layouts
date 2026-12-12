@@ -12,51 +12,108 @@ import ContactSection from './components/ContactSection';
 import CompanyPage from './components/CompanyPage';
 import JournalDetailPage from './components/JournalDetailPage';
 import ProductDetailPage from './components/ProductDetailPage';
+import AdminPage from './components/AdminPage';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import SeoManager from './components/SeoManager';
+import { SiteDataProvider } from './context/SiteDataContext';
 import { useAOS } from './hooks/useAOS';
 
-export default function App() {
-  const [activePage, setActivePage] = useState('home');
+function resolveRouteFromLocation() {
+  const pathname = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  const rawHash = window.location.hash.replace('#', '');
+
+  // Support clean indexable pathnames first
+  if (pathname === '/admin') {
+    return { page: 'admin' };
+  }
+  if (pathname === '/company') {
+    return { page: 'company' };
+  }
+  if (pathname === '/products') {
+    return { page: 'products' };
+  }
+  if (pathname.startsWith('/produk/') || pathname.startsWith('/product/')) {
+    const prodId = pathname.replace(/^\/(produk|product)\//, '');
+    return { page: 'product-detail', productId: prodId };
+  }
+  if (pathname === '/journals') {
+    return { page: 'journals' };
+  }
+  if (pathname.startsWith('/journals/') || pathname.startsWith('/journal/')) {
+    const articleId = pathname.replace(/^\/(journals|journal)\//, '');
+    return { page: 'journal-detail', articleId };
+  }
+  if (pathname === '/gallery') {
+    return { page: 'gallery' };
+  }
+  if (pathname === '/contact') {
+    return { page: 'contact' };
+  }
+
+  // Fallback to hash routes (#products, #admin, #journal/..., #product/...)
+  if (rawHash.startsWith('journal/')) {
+    return { page: 'journal-detail', articleId: rawHash.replace('journal/', '') };
+  }
+  if (rawHash.startsWith('product/')) {
+    return { page: 'product-detail', productId: rawHash.replace('product/', '') };
+  }
+  const hash = rawHash.toLowerCase();
+  if (['home', 'company', 'products', 'journals', 'gallery', 'contact', 'admin'].includes(hash)) {
+    return { page: hash };
+  }
+
+  return { page: 'home' };
+}
+
+function AppContent() {
+  const initialRoute = resolveRouteFromLocation();
+  const [activePage, setActivePage] = useState(initialRoute.page);
   const [productFilter, setProductFilter] = useState('ALL');
-  const [selectedProductId, setSelectedProductId] = useState('messina-bench');
-  const [selectedArticleId, setSelectedArticleId] = useState('from-griya-fika-to-you');
+  const [selectedProductId, setSelectedProductId] = useState(initialRoute.productId || 'messina-bench');
+  const [selectedArticleId, setSelectedArticleId] = useState(initialRoute.articleId || 'from-griya-fika-to-you');
   const [lang, setLang] = useState('en');
 
   // Activate animate on scroll observer
   useAOS([activePage, selectedArticleId, selectedProductId]);
 
-  // Sync with window.location.hash on mount & hashchange
+  // Sync with browser popstate & hashchange
   useEffect(() => {
-    const handleHashChange = () => {
-      const rawHash = window.location.hash.replace('#', '');
-      if (rawHash.startsWith('journal/')) {
-        const articleId = rawHash.replace('journal/', '');
-        setSelectedArticleId(articleId);
-        setActivePage('journal-detail');
-      } else if (rawHash.startsWith('product/')) {
-        const prodId = rawHash.replace('product/', '');
-        setSelectedProductId(prodId);
-        setActivePage('product-detail');
-      } else {
-        const hash = rawHash.toLowerCase();
-        if (['home', 'company', 'products', 'journals', 'gallery', 'contact'].includes(hash)) {
-          setActivePage(hash);
-        }
-      }
+    const handleRouteSync = () => {
+      const resolved = resolveRouteFromLocation();
+      if (resolved.productId) setSelectedProductId(resolved.productId);
+      if (resolved.articleId) setSelectedArticleId(resolved.articleId);
+      setActivePage(resolved.page);
     };
 
-    if (window.location.hash) {
-      handleHashChange();
-    }
-
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', handleRouteSync);
+    window.addEventListener('popstate', handleRouteSync);
+    return () => {
+      window.removeEventListener('hashchange', handleRouteSync);
+      window.removeEventListener('popstate', handleRouteSync);
+    };
   }, []);
 
-  // Update hash when activePage changes
+  // Push clean SEO-friendly URLs via History API
+  const pushCleanUrl = (path) => {
+    try {
+      window.history.pushState({}, '', path);
+    } catch {
+      window.location.hash = path === '/' ? '' : path.replace(/^\/|\/$/g, '');
+    }
+  };
+
   const handlePageChange = (page) => {
     setActivePage(page);
-    window.location.hash = page === 'home' ? '' : page;
+    const routeMap = {
+      home: '/',
+      company: '/company/',
+      products: '/products/',
+      journals: '/journals/',
+      gallery: '/gallery/',
+      contact: '/contact/',
+      admin: '/admin/'
+    };
+    pushCleanUrl(routeMap[page] || '/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -64,7 +121,7 @@ export default function App() {
   const handleSelectArticle = (articleId) => {
     setSelectedArticleId(articleId);
     setActivePage('journal-detail');
-    window.location.hash = `journal/${articleId}`;
+    pushCleanUrl(`/journals/${articleId}/`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -72,9 +129,30 @@ export default function App() {
   const handleSelectProduct = (productId) => {
     setSelectedProductId(productId);
     setActivePage('product-detail');
-    window.location.hash = `product/${productId}`;
+    pushCleanUrl(`/produk/${productId}/`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  // Render dedicated Admin Page without public Navbar/Footer
+  if (activePage === 'admin') {
+    return (
+      <>
+        <SeoManager
+          activePage={activePage}
+          selectedProductId={selectedProductId}
+          selectedArticleId={selectedArticleId}
+          lang={lang}
+        />
+        <AdminPage
+          onBackToSite={() => handlePageChange('home')}
+          onNavigatePage={handlePageChange}
+          onSelectProduct={handleSelectProduct}
+          onSelectArticle={handleSelectArticle}
+          lang={lang}
+        />
+      </>
+    );
+  }
 
   // Compute active navigation highlight
   const getNavActivePage = () => {
@@ -85,6 +163,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fcfbf9] text-[#131217]">
+      <SeoManager
+        activePage={activePage}
+        selectedProductId={selectedProductId}
+        selectedArticleId={selectedArticleId}
+        lang={lang}
+      />
       {/* Top sticky navigation */}
       <Navbar 
         activePage={getNavActivePage()} 
@@ -111,12 +195,18 @@ export default function App() {
               isStandalonePage={false} 
               onSelectProduct={handleSelectProduct}
             />
+            <GallerySection 
+              lang={lang} 
+              isStandalonePage={false} 
+              onViewAll={() => handlePageChange('gallery')}
+            />
             <Testimonials lang={lang} />
             <ContactSection lang={lang} isStandalonePage={false} />
             <JournalSection 
               lang={lang} 
               isStandalonePage={false} 
               onSelectArticle={handleSelectArticle}
+              onViewAll={() => handlePageChange('journals')}
             />
           </div>
         )}
@@ -281,5 +371,13 @@ export default function App() {
       {/* Floating WhatsApp Action Button */}
       <FloatingWhatsApp lang={lang} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <SiteDataProvider>
+      <AppContent />
+    </SiteDataProvider>
   );
 }

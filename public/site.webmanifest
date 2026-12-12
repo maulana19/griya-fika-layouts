@@ -1,0 +1,17 @@
+{
+  "name": "Griya Fika Furniture",
+  "short_name": "Griya Fika",
+  "description": "Bespoke Grade-A Indonesian Teak Wood Furniture handcrafted in Jepara since 1999. SVLK legal timber certified for gardens, villas, resorts, and dining spaces.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcfbf9",
+  "theme_color": "#131217",
+  "icons": [
+    {
+      "src": "/images/cropped-Logo-White@4x-1-192x192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}

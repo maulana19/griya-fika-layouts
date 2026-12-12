@@ -1,18 +1,31 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft, Calendar, User, Clock, Share2, MessageSquare, ArrowRight, Tag } from 'lucide-react';
-import { journals, companyInfo } from '../data/siteData';
+import { companyInfo } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 import ScrollReveal from './ScrollReveal';
 
 export default function JournalDetailPage({ articleId, onBack, onSelectArticle, lang }) {
+  const { journals } = useSiteData();
   // Find article by id or slug, or fallback to first
   const article = journals.find(j => j.id === articleId || j.slug === articleId) || journals[0];
 
   // Related articles (other articles)
-  const relatedArticles = journals.filter(j => j.id !== article.id).slice(0, 3);
+  const relatedArticles = article ? journals.filter(j => j.id !== article.id).slice(0, 3) : [];
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [article.id]);
+  }, [article?.id]);
+
+  if (!article) {
+    return (
+      <div className="bg-[#fcfbf9] min-h-screen py-24 text-center px-4">
+        <p className="text-gray-500 mb-4">{lang === 'en' ? 'Article not found.' : 'Artikel tidak ditemukan.'}</p>
+        <button onClick={onBack} className="px-6 py-2.5 rounded-full bg-[#131217] text-white text-xs font-bold uppercase tracking-wider">
+          {lang === 'en' ? 'Back to Journals' : 'Kembali ke Jurnal'}
+        </button>
+      </div>
+    );
+  }
 
   const handleShare = () => {
     if (navigator.share) {
